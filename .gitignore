@@ -1,0 +1,17 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Firebase: el archivo de configuración NO se sube al repositorio (contiene la API key del proyecto).
+# Cada quien descarga el suyo desde la consola de Firebase y lo pone en app/
+app/google-services.json
+local.properties
+
+# Salidas de compilación de cualquier módulo
+build/
