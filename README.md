@@ -1,8 +1,9 @@
-# Empleados · CRUD con Firebase Realtime Database
+# Empleados · Firebase (Grupo 5)
 
-Tarea 3.1 de Programación Móvil I (UTH). App Android en Java con un CRUD de empleados conectado a Firebase Realtime Database, con actualización en tiempo real.
+App Android en Java con un CRUD de empleados conectado a Firebase Realtime Database.
 
-Video Explicativo de Tarea 3.1: https://drive.google.com/file/d/1XMxA3fkH0MKCbAXojrZC6CjWeNtsVchm/view?usp=sharing
+- **Tarea 3.1:** CRUD de empleados con actualización en tiempo real. Video explicativo: https://drive.google.com/file/d/1XMxA3fkH0MKCbAXojrZC6CjWeNtsVchm/view?usp=sharing
+- **Tarea 3.2:** la misma app convertida en una app segura con Firebase Authentication, reglas de seguridad, Cloud Messaging y Crashlytics.
 
 **Grupo 5:**
 - Jennifer Mariela Márquez Chacón (202330010411)
@@ -16,9 +17,24 @@ Proyecto de Firebase: `empleados-grupo5`
 
 ## Trabajo en equipo
 
-El repositorio arranca con la base del proyecto y cada integrante sube el código de su parte desde su cuenta, en su propia rama, con un Pull Request. Lo que le toca a cada uno y el paso a paso están en **[docs/GUIA_GRUPO.md](docs/GUIA_GRUPO.md)**.
+Cada integrante sube el código de su parte desde su cuenta, en su propia rama, con un Pull Request.
 
-## Qué hace
+- Tarea 3.1: [docs/GUIA_GRUPO.md](docs/GUIA_GRUPO.md)
+- Tarea 3.2: [docs/GUIA_GRUPO_3.2.md](docs/GUIA_GRUPO_3.2.md)
+
+## Tarea 3.2 · Qué se agregó
+
+| Requerimiento | Implementación |
+|---|---|
+| Authentication | Correo y contraseña. `LoginActivity` (inicio), `RegistroActivity` (registro) y cierre de sesión en el menú. Sin sesión no se entra al CRUD. |
+| Dueño del registro | Cada empleado guarda el `uid` de quien lo creó. La lista indica «Registrado por ti» o «Registrado por otro usuario». |
+| Reglas | [`database.rules.json`](database.rules.json): nada abierto en la raíz, leer solo con `auth != null`, modificar o eliminar solo el dueño y validación de nombre, correo y salario. |
+| Cloud Messaging | El token del dispositivo se guarda en `usuarios/{uid}`. `EmpleadosMessagingService` muestra la notificación; en Android 13+ se pide `POST_NOTIFICATIONS`. |
+| Crashlytics | Se registra el `uid` (nunca el correo), logs y errores no fatales con `recordException()`. El menú permite provocar un fallo de prueba. |
+
+La carpeta `pruebas-reglas` prueba las reglas con el emulador de Firebase (25 casos permitidos y denegados).
+
+## Tarea 3.1 · CRUD
 
 | Operación | Método de Firebase | En la app |
 |---|---|---|
@@ -29,18 +45,17 @@ El repositorio arranca con la base del proyecto y cada integrante sube el códig
 | Buscar | filtro local | Por nombre, apellido o departamento |
 | Conexión | `.info/connected` | Aviso rojo sin conexión y mensajes claros de éxito o error |
 
-Campos de cada empleado: `id`, `nombre`, `apellido`, `puesto`, `departamento`, `correo`, `telefono`, `salario`, `fechaIngreso`. Nodo raíz: `empleados`.
+Campos de cada empleado: `id`, `uid`, `nombre`, `apellido`, `puesto`, `departamento`, `correo`, `telefono`, `salario`, `fechaIngreso`. Nodos: `empleados` y `usuarios`.
 
 ## Cómo ejecutarlo
 
-1. Crear un proyecto en la [consola de Firebase](https://console.firebase.google.com).
-2. En la consola: **Compilación → Realtime Database → Crear base de datos** (modo bloqueado).
-3. En la pestaña **Reglas**, pegar el contenido de [`database.rules.json`](database.rules.json) y publicar.
-4. Registrar una app Android con el paquete `com.grupo5.empleados`, descargar `google-services.json` y copiarlo en la carpeta `app/` (no se sube al repositorio; ver `app/google-services.json.example`).
-5. Abrir el proyecto en Android Studio y ejecutar.
+1. En la [consola de Firebase](https://console.firebase.google.com): **Authentication → Método de acceso → Correo electrónico/contraseña → Habilitar**.
+2. **Realtime Database → Crear base de datos** (modo bloqueado) y, en **Reglas**, pegar el contenido de [`database.rules.json`](database.rules.json) y publicar.
+3. Registrar una app Android con el paquete `com.grupo5.empleados`, descargar `google-services.json` y copiarlo en `app/` (no se sube al repositorio; ver `app/google-services.json.example`).
+4. Abrir el proyecto en Android Studio y ejecutar.
 
 ## Tecnologías
 
 - Android (Java 11), minSdk 26, Material Design 3
-- Firebase BoM 35.2.0 + `firebase-database`
-- Plugin `com.google.gms.google-services` 4.6.0
+- Firebase BoM 35.2.0: `firebase-database`, `firebase-auth`, `firebase-messaging`, `firebase-crashlytics`
+- Plugins `com.google.gms.google-services` 4.6.0 y `com.google.firebase.crashlytics` 3.0.8

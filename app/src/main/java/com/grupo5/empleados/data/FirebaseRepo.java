@@ -43,7 +43,7 @@ public final class FirebaseRepo {
         if (error == null) return "Error desconocido";
         switch (error.getCode()) {
             case DatabaseError.PERMISSION_DENIED:
-                return "Permiso denegado: revisa las reglas de seguridad en la consola de Firebase";
+                return "Permiso denegado: solo el usuario que creó este registro puede modificarlo o eliminarlo";
             case DatabaseError.DISCONNECTED:
             case DatabaseError.NETWORK_ERROR:
                 return "Sin conexión con Firebase. Revisa tu Internet";
@@ -52,6 +52,20 @@ public final class FirebaseRepo {
             default:
                 return "Error de Firebase: " + error.getMessage();
         }
+    }
+
+    public static boolean esPermisoDenegado(DatabaseError error) {
+        return error != null && error.getCode() == DatabaseError.PERMISSION_DENIED;
+    }
+
+    public static void mostrarDenegado(android.content.Context context) {
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(context)
+                .setIcon(com.grupo5.empleados.R.drawable.ic_candado)
+                .setTitle("Acceso denegado")
+                .setMessage("Firebase rechazó el cambio porque este registro pertenece a otro usuario. "
+                        + "Solo el usuario que lo creó puede modificarlo o eliminarlo.")
+                .setPositiveButton("Entendido", null)
+                .show();
     }
 
     public interface EscuchaConexion {
