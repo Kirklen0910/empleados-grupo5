@@ -137,6 +137,10 @@ public class MainActivity extends AppCompatActivity implements EmpleadoAdapter.A
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
+        if (id == R.id.accion_mapa) {
+            startActivity(new Intent(this, MapaActivity.class));
+            return true;
+        }
         if (id == R.id.accion_cerrar_sesion) {
             cerrarSesion();
             return true;
