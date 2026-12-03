@@ -4,6 +4,7 @@ App Android en Java con un CRUD de empleados conectado a Firebase Realtime Datab
 
 - **Tarea 3.1:** CRUD de empleados con actualización en tiempo real. Video explicativo: https://drive.google.com/file/d/1XMxA3fkH0MKCbAXojrZC6CjWeNtsVchm/view?usp=sharing
 - **Tarea 3.2:** la misma app convertida en una app segura con Firebase Authentication, reglas de seguridad, Cloud Messaging y Crashlytics.
+- **Tarea 3.3:** Google Maps y ubicación: cada empleado guarda la latitud y longitud de su lugar de trabajo y se muestra en un mapa.
 
 **Grupo 5:**
 - Jennifer Mariela Márquez Chacón (202330010411)
@@ -21,6 +22,19 @@ Cada integrante sube el código de su parte desde su cuenta, en su propia rama, 
 
 - Tarea 3.1: [docs/GUIA_GRUPO.md](docs/GUIA_GRUPO.md)
 - Tarea 3.2: [docs/GUIA_GRUPO_3.2.md](docs/GUIA_GRUPO_3.2.md)
+- Tarea 3.3: [docs/GUIA_GRUPO_3.3.md](docs/GUIA_GRUPO_3.3.md)
+
+## Tarea 3.3 · Mapa y ubicación
+
+| Requerimiento | Implementación |
+|---|---|
+| Clave de Maps | `secrets-gradle-plugin` lee `MAPS_API_KEY` de `local.properties`, que no se sube a GitHub. La clave está restringida al paquete y a la huella SHA-1. |
+| Permisos | `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION` se piden al tocar un botón, con una explicación. La app sigue funcionando con permiso negado, ubicación aproximada o GPS apagado. |
+| Ubicación | `FusedLocationProviderClient.getCurrentLocation()` una sola vez por toque, sin rastreo en segundo plano. |
+| Registro | Al crear o editar un empleado se guardan `latitud` y `longitud` (con «Mi ubicación» o eligiendo el punto en el mapa). Las reglas validan -90 ≤ latitud ≤ 90 y -180 ≤ longitud ≤ 180. |
+| Mapa | Un marcador por empleado (título: nombre, descripción: puesto); la ventana del marcador abre la ficha; botón para centrar en la ubicación actual y ver la distancia al empleado seleccionado. |
+
+Para ejecutar, agrega en `local.properties` la línea `MAPS_API_KEY=tu_clave`.
 
 ## Tarea 3.2 · Qué se agregó
 
@@ -58,4 +72,5 @@ Campos de cada empleado: `id`, `uid`, `nombre`, `apellido`, `puesto`, `departame
 
 - Android (Java 11), minSdk 26, Material Design 3
 - Firebase BoM 35.2.0: `firebase-database`, `firebase-auth`, `firebase-messaging`, `firebase-crashlytics`
-- Plugins `com.google.gms.google-services` 4.6.0 y `com.google.firebase.crashlytics` 3.0.8
+- Google Play services: `play-services-maps` 20.1.0 y `play-services-location` 21.4.0
+- Plugins `com.google.gms.google-services` 4.6.0, `com.google.firebase.crashlytics` 3.0.8 y `secrets-gradle-plugin` 2.0.1

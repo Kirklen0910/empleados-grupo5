@@ -15,6 +15,8 @@ public class Empleado {
     private String telefono;
     private double salario;
     private String fechaIngreso;
+    private Double latitud;
+    private Double longitud;
 
     public Empleado() {
     }
@@ -44,6 +46,8 @@ public class Empleado {
         m.put("telefono", telefono);
         m.put("salario", salario);
         m.put("fechaIngreso", fechaIngreso);
+        m.put("latitud", latitud);
+        m.put("longitud", longitud);
         return m;
     }
 
@@ -53,6 +57,10 @@ public class Empleado {
 
     private static String texto(String s) {
         return s == null ? "" : s;
+    }
+
+    public boolean tieneUbicacion() {
+        return latitud != null && longitud != null;
     }
 
     public String getId() { return id; }
@@ -84,4 +92,10 @@ public class Empleado {
 
     public String getFechaIngreso() { return fechaIngreso; }
     public void setFechaIngreso(String fechaIngreso) { this.fechaIngreso = fechaIngreso; }
+
+    public Double getLatitud() { return latitud; }
+    public void setLatitud(Double latitud) { this.latitud = latitud; }
+
+    public Double getLongitud() { return longitud; }
+    public void setLongitud(Double longitud) { this.longitud = longitud; }
 }
