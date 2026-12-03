@@ -2,6 +2,11 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/accion_mapa"
+        android:icon="@drawable/ic_mapa"
+        android:title="Mapa de empleados"
+        app:showAsAction="always" />
+    <item
         android:id="@+id/accion_error_no_fatal"
         android:title="Registrar error no fatal"
         app:showAsAction="never" />
