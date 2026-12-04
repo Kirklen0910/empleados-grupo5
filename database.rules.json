@@ -16,6 +16,8 @@
         "telefono":     { ".validate": "newData.isString() && newData.val().length >= 8" },
         "salario":      { ".validate": "newData.isNumber() && newData.val() > 0" },
         "fechaIngreso": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" },
+        "latitud":      { ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90" },
+        "longitud":     { ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180" },
         "$otro":        { ".validate": false }
       }
     },
