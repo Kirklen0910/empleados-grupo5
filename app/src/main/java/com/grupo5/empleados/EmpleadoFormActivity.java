@@ -1,19 +1,25 @@
 package com.grupo5.empleados;
 
 import android.app.DatePickerDialog;
+import android.content.Intent;
+import android.location.Location;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.grupo5.empleados.data.FirebaseRepo;
 import com.grupo5.empleados.data.Monitoreo;
+import com.grupo5.empleados.data.Ubicacion;
 import com.grupo5.empleados.model.Empleado;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
@@ -49,6 +55,22 @@ public class EmpleadoFormActivity extends AppCompatActivity {
     private DatabaseReference refEmpleados;
     private String idEmpleado;
     private String uidDueno;
+    private Double latitud;
+    private Double longitud;
+    private boolean ubicacionAproximada;
+    private Ubicacion ubicacion;
+    private TextView tvUbicacion;
+
+    private final ActivityResultLauncher<Intent> elegirEnMapa = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), resultado -> {
+                Intent datos = resultado.getData();
+                if (resultado.getResultCode() == RESULT_OK && datos != null) {
+                    latitud = datos.getDoubleExtra(ElegirUbicacionActivity.EXTRA_LATITUD, 0);
+                    longitud = datos.getDoubleExtra(ElegirUbicacionActivity.EXTRA_LONGITUD, 0);
+                    ubicacionAproximada = false;
+                    mostrarUbicacion(null);
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,6 +95,18 @@ public class EmpleadoFormActivity extends AppCompatActivity {
         toolbar.setNavigationOnClickListener(v -> finish());
 
         enlazarVistas();
+        ubicacion = new Ubicacion(this);
+        tvUbicacion = findViewById(R.id.tvUbicacion);
+        findViewById(R.id.btnMiUbicacion).setOnClickListener(v -> usarMiUbicacion());
+        findViewById(R.id.btnElegirMapa).setOnClickListener(v -> {
+            Intent i = new Intent(this, ElegirUbicacionActivity.class);
+            if (latitud != null && longitud != null) {
+                i.putExtra(ElegirUbicacionActivity.EXTRA_LATITUD, latitud.doubleValue());
+                i.putExtra(ElegirUbicacionActivity.EXTRA_LONGITUD, longitud.doubleValue());
+            }
+            elegirEnMapa.launch(i);
+        });
+        mostrarUbicacion(null);
 
         acDepartamento.setAdapter(new ArrayAdapter<>(this,
                 android.R.layout.simple_list_item_1, DEPARTAMENTOS));
@@ -133,6 +167,9 @@ public class EmpleadoFormActivity extends AppCompatActivity {
                     return;
                 }
                 uidDueno = e.getUid();
+                latitud = e.getLatitud();
+                longitud = e.getLongitud();
+                mostrarUbicacion(null);
                 etNombre.setText(e.getNombre());
                 etApellido.setText(e.getApellido());
                 etPuesto.setText(e.getPuesto());
@@ -222,7 +259,37 @@ public class EmpleadoFormActivity extends AppCompatActivity {
         Empleado e = new Empleado(idEmpleado, nombre, apellido, puesto, departamento,
                 correo, telefono, salario, fecha);
         e.setUid(uidDueno);
+        e.setLatitud(latitud);
+        e.setLongitud(longitud);
         return e;
+    }
+
+    private void usarMiUbicacion() {
+        tvUbicacion.setText("Buscando tu ubicación…");
+        ubicacion.solicitar(new Ubicacion.Resultado() {
+            @Override
+            public void onUbicacion(Location l, boolean aproximada) {
+                latitud = l.getLatitude();
+                longitud = l.getLongitude();
+                ubicacionAproximada = aproximada;
+                mostrarUbicacion(null);
+            }
+
+            @Override
+            public void onError(String mensaje) {
+                mostrarUbicacion(mensaje);
+            }
+        });
+    }
+
+    private void mostrarUbicacion(String aviso) {
+        if (latitud != null && longitud != null) {
+            tvUbicacion.setText(Ubicacion.formatoCoordenadas(latitud, longitud)
+                    + (ubicacionAproximada ? "\nUbicación aproximada" : ""));
+        } else {
+            tvUbicacion.setText(aviso != null ? aviso + "\nSin ubicación: el empleado no aparecerá en el mapa."
+                    : "Sin ubicación: el empleado no aparecerá en el mapa.");
+        }
     }
 
     private boolean requerido(TextInputLayout til, String valor, String error) {
@@ -297,6 +364,12 @@ public class EmpleadoFormActivity extends AppCompatActivity {
                         Toast.LENGTH_LONG).show();
             }
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (ubicacion != null) ubicacion.cancelar();
     }
 
     private void ocupado(boolean si) {
