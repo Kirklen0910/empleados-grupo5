@@ -87,7 +87,8 @@ public class EmpleadoAdapter extends RecyclerView.Adapter<EmpleadoAdapter.VH> {
         h.tvPuesto.setText(texto(e.getPuesto()) + " · " + texto(e.getDepartamento()));
         h.tvContacto.setText(texto(e.getCorreo()) + "\nTel. " + texto(e.getTelefono()));
         h.tvSalario.setText("L " + moneda.format(e.getSalario()));
-        h.tvFecha.setText("Ingreso: " + texto(e.getFechaIngreso()));
+        h.tvFecha.setText("Ingreso: " + texto(e.getFechaIngreso())
+                + (e.tieneUbicacion() ? "  ·  Con ubicación" : "  ·  Sin ubicación"));
 
         boolean esMio = !uidActual.isEmpty() && uidActual.equals(e.getUid());
         h.tvDueno.setText(esMio ? "Registrado por ti" : "Registrado por otro usuario");
