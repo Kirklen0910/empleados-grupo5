@@ -42,6 +42,13 @@ const empleado = (uid, extra = {}) => ({
   await caso('Salario como texto (denegado)', false, update(ref(ana, 'empleados/e1'), { salario: '20000' }));
   await caso('Fecha con formato malo (denegado)', false, update(ref(ana, 'empleados/e1'), { fechaIngreso: '10/01/2024' }));
   await caso('Campo extra (denegado)', false, update(ref(ana, 'empleados/e1'), { hackeo: true }));
+  await caso('Latitud y longitud validas (permitido)', true, update(ref(ana, 'empleados/e1'), { latitud: 14.0723, longitud: -87.1921 }));
+  await caso('Latitud 91 (denegado)', false, update(ref(ana, 'empleados/e1'), { latitud: 91 }));
+  await caso('Latitud -90.5 (denegado)', false, update(ref(ana, 'empleados/e1'), { latitud: -90.5 }));
+  await caso('Longitud 181 (denegado)', false, update(ref(ana, 'empleados/e1'), { longitud: 181 }));
+  await caso('Longitud como texto (denegado)', false, update(ref(ana, 'empleados/e1'), { longitud: '-87.19' }));
+  await caso('Limites exactos 90 y -180 (permitido)', true, update(ref(ana, 'empleados/e1'), { latitud: 90, longitud: -180 }));
+  await caso('Otro usuario cambia la ubicacion (denegado)', false, update(ref(luis, 'empleados/e1'), { latitud: 10 }));
   await caso('Otro usuario elimina el empleado (denegado)', false, remove(ref(luis, 'empleados/e1')));
   await caso('Dueno elimina su empleado (permitido)', true, remove(ref(ana, 'empleados/e1')));
   await caso('Guardar mi token FCM (permitido)', true, update(ref(ana, 'usuarios/uidAna'), { tokenFcm: 'abc', actualizado: Date.now() - 1000 }));
