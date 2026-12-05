@@ -3,6 +3,8 @@
 App Android en Java con un CRUD de empleados conectado a Firebase Realtime Database.
 
 - **Tarea 3.1:** CRUD de empleados con actualización en tiempo real. Video explicativo: https://drive.google.com/file/d/1XMxA3fkH0MKCbAXojrZC6CjWeNtsVchm/view?usp=sharing
+- **Tarea 3.2:** Video explicativo tarea 3.2 https://drive.google.com/file/d/1jjTOR6dvmSLn-j5JCrHgjDd-gomliYu1/view?usp=sharing
+- **Tarea 3.2:** Video explicativo tarea 3.3 https://uthhn-my.sharepoint.com/:v:/g/personal/crcardenas_uth_hn/IQAc8qJPaCOfQKKZ5I1J1gagAc_jevinqlYqZXO4vXnfKGE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=eIa7tn
 - **Tarea 3.2:** la misma app convertida en una app segura con Firebase Authentication, reglas de seguridad, Cloud Messaging y Crashlytics.
 - **Tarea 3.3:** Google Maps y ubicación: cada empleado guarda la latitud y longitud de su lugar de trabajo y se muestra en un mapa.
 
